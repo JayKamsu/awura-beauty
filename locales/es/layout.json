@@ -1,6 +1,8 @@
 {
   "announcement": {
-    "freeShipping": "Envío gratis a partir de {{amount}} de compra"
+    "freeShipping": "Envío gratis a partir de {{amount}} de compra",
+    "entryTitle": "Información",
+    "entryDismiss": "Entendido"
   },
   "common": {
     "close": "Cerrar",

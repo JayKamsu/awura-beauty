@@ -12,6 +12,16 @@ import {
 import { useActionLock } from "@/lib/hooks/use-action-lock";
 
 const MAX_LENGTH = 280;
+
+const PLACEMENTS = ["showBanner", "showEntryCard", "showCheckout"] as const;
+
+/** Date ISO → valeur d'un champ `date` (jour local). */
+function toDateInput(iso: string | null): string {
+  if (!iso) return "";
+  const date = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
 const fieldClass =
   "w-full rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-accent";
 
@@ -115,6 +125,11 @@ export function AdminAnnouncementEditor() {
         <p className="text-sm text-muted">{t("admin.loading")}</p>
       ) : (
         <>
+          {form.enabled && form.endsAt && new Date(form.endsAt) <= new Date() ? (
+            <p className="rounded-xl bg-background-alt px-3 py-2 text-sm text-muted">
+              {t("admin.announcement.expired")}
+            </p>
+          ) : null}
           {form.enabled && form.messageFr.trim() ? (
             <div>
               <p className="mb-1 text-xs uppercase tracking-wide text-muted">
@@ -126,6 +141,53 @@ export function AdminAnnouncementEditor() {
             </div>
           ) : null}
           {messageField("messageFr", t("admin.announcement.messageFr"))}
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-medium text-muted">
+              {t("admin.announcement.placementsTitle")}
+            </legend>
+            <div className="grid gap-2 sm:grid-cols-3">
+              {PLACEMENTS.map((key) => (
+                <label
+                  key={key}
+                  className={`flex min-h-12 cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-sm transition ${
+                    form[key] ? "border-primary bg-primary/5" : "border-border"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 size-4 shrink-0"
+                    checked={form[key]}
+                    onChange={(e) => setForm((prev) => ({ ...prev, [key]: e.target.checked }))}
+                  />
+                  <span>
+                    <span className="block font-medium text-primary">
+                      {t(`admin.announcement.placements.${key}`)}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-muted">
+                      {t(`admin.announcement.placements.${key}Hint`)}
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <label className="block space-y-1 text-sm sm:max-w-xs">
+            <span className="font-medium text-muted">{t("admin.announcement.endsAt")}</span>
+            <input
+              type="date"
+              className={fieldClass}
+              value={toDateInput(form.endsAt)}
+              onChange={(e) =>
+                setForm((prev) => ({
+                  ...prev,
+                  endsAt: e.target.value
+                    ? new Date(`${e.target.value}T00:00:00`).toISOString()
+                    : null,
+                }))
+              }
+            />
+            <span className="block text-xs text-muted">{t("admin.announcement.endsAtHint")}</span>
+          </label>
           <div className="grid gap-4 sm:grid-cols-2">
             {messageField(
               "messageEn",

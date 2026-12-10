@@ -1,6 +1,8 @@
 {
   "announcement": {
-    "freeShipping": "Free shipping from {{amount}}"
+    "freeShipping": "Free shipping from {{amount}}",
+    "entryTitle": "Good to know",
+    "entryDismiss": "Got it"
   },
   "common": {
     "close": "Close",

@@ -670,7 +670,19 @@
       "translationHint": "Vacío = se muestra el francés",
       "save": "Guardar banner",
       "saved": "Banner guardado. Aparecerá en el sitio en un minuto.",
-      "messageRequired": "Escribe el mensaje en francés para activar el banner."
+      "messageRequired": "Escribe el mensaje en francés para activar el banner.",
+      "placementsTitle": "Dónde mostrarlo",
+      "placements": {
+        "showBanner": "Banner superior",
+        "showBannerHint": "En todas las páginas.",
+        "showEntryCard": "Tarjeta al llegar",
+        "showEntryCardHint": "Una sola vez por visitante; vuelve si cambias el mensaje.",
+        "showCheckout": "Carrito y pago",
+        "showCheckoutHint": "Recordatorio junto al total, siempre visible."
+      },
+      "endsAt": "Mostrar hasta",
+      "endsAtHint": "El mensaje desaparece en todas partes a medianoche de ese día. Vacío = sin fin.",
+      "expired": "La fecha de fin ha pasado: el mensaje ya no se muestra en el sitio."
     },
     "promos": {
       "title": "Códigos promocionales",

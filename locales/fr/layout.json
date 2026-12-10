@@ -1,6 +1,8 @@
 {
   "announcement": {
-    "freeShipping": "Livraison offerte dès {{amount}} d'achat"
+    "freeShipping": "Livraison offerte dès {{amount}} d'achat",
+    "entryTitle": "Information",
+    "entryDismiss": "J’ai compris"
   },
   "common": {
     "close": "Fermer",

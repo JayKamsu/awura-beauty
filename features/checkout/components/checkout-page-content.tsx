@@ -1,5 +1,6 @@
 "use client";
 
+import { AnnouncementNotice } from "@/components/layout/announcement-notice";
 import {
   PayPalButtons,
   PayPalScriptProvider,
@@ -612,6 +613,7 @@ export function CheckoutPageContent() {
             {t(`checkout.carriers.${shippingCarrier}.label`)}
             {selectedRelay ? ` · ${selectedRelay.name}` : ""}
           </p>
+          <AnnouncementNotice className="mt-2" />
         </div>
       </aside>
 

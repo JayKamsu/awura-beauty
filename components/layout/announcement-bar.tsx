@@ -4,9 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePreferences } from "@/components/providers/preferences-provider";
 import {
-  announcementMessage,
-  type SiteAnnouncement,
-} from "@/lib/domain/site-announcement";
+  liveAnnouncementText,
+  useSiteAnnouncement,
+} from "@/components/layout/use-site-announcement";
 import { formatPrice } from "@/lib/format/price";
 import { useLiveRefresh } from "@/lib/hooks/use-live-refresh";
 
@@ -15,19 +15,11 @@ export function AnnouncementBar() {
   const { t, i18n } = useTranslation();
   const { currency } = usePreferences();
   const [freeShippingMin, setFreeShippingMin] = useState<number | null>(null);
-  const [announcement, setAnnouncement] = useState<SiteAnnouncement | null>(null);
+  const { announcement, refresh } = useSiteAnnouncement();
   const [ready, setReady] = useState(false);
 
   const load = useCallback(async () => {
-    void fetch("/api/site/announcement")
-      .then(async (res) => {
-        if (!res.ok) return;
-        const json = (await res.json()) as { announcement?: SiteAnnouncement };
-        if (json.announcement) setAnnouncement(json.announcement);
-      })
-      .catch(() => {
-        /* garde la dernière valeur connue */
-      });
+    void refresh();
     try {
       const res = await fetch("/api/shipping/info");
       if (!res.ok) {
@@ -44,7 +36,7 @@ export function AnnouncementBar() {
     } finally {
       setReady(true);
     }
-  }, []);
+  }, [refresh]);
 
   useEffect(() => {
     void load();
@@ -52,8 +44,9 @@ export function AnnouncementBar() {
 
   useLiveRefresh(load, { intervalMs: 60_000 });
 
-  const message =
-    announcement?.enabled ? announcementMessage(announcement, i18n.language) : "";
+  const message = announcement?.showBanner
+    ? liveAnnouncementText(announcement, i18n.language)
+    : "";
   const showFreeShipping = ready && freeShippingMin !== null;
 
   if (!message && !showFreeShipping) return null;

@@ -144,3 +144,20 @@ select option {
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes awura-entry-card {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[awura-entry-card_300ms_ease-out\] {
+    animation: none;
+  }
+}

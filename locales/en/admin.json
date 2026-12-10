@@ -670,7 +670,19 @@
       "translationHint": "Empty = French is shown",
       "save": "Save banner",
       "saved": "Banner saved. It will appear on the site within a minute.",
-      "messageRequired": "Write the French message to enable the banner."
+      "messageRequired": "Write the French message to enable the banner.",
+      "placementsTitle": "Where to show it",
+      "placements": {
+        "showBanner": "Top banner",
+        "showBannerHint": "On every page.",
+        "showEntryCard": "Card on arrival",
+        "showEntryCardHint": "Once per visitor; shows again if you change the message.",
+        "showCheckout": "Cart and checkout",
+        "showCheckoutHint": "Reminder next to the total, always visible."
+      },
+      "endsAt": "Show until",
+      "endsAtHint": "The message disappears everywhere at midnight on that day. Empty = no end.",
+      "expired": "The end date has passed: the message is no longer shown on the site."
     },
     "promos": {
       "title": "Promo codes",

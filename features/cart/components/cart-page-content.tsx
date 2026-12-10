@@ -1,5 +1,6 @@
 "use client";
 
+import { AnnouncementNotice } from "@/components/layout/announcement-notice";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
@@ -108,6 +109,8 @@ export function CartPageContent() {
           );
         })}
       </div>
+
+      <AnnouncementNotice />
 
       <div className="flex flex-col gap-4 rounded-2xl border border-border p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>

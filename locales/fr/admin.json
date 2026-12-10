@@ -785,7 +785,19 @@
       "translationHint": "Vide = le français est affiché",
       "save": "Enregistrer le bandeau",
       "saved": "Bandeau enregistré. Il apparaît sur le site d’ici une minute.",
-      "messageRequired": "Écris le message en français pour activer le bandeau."
+      "messageRequired": "Écris le message en français pour activer le bandeau.",
+      "placementsTitle": "Où l’afficher",
+      "placements": {
+        "showBanner": "Bandeau du haut",
+        "showBannerHint": "Sur toutes les pages.",
+        "showEntryCard": "Carte à l’arrivée",
+        "showEntryCardHint": "Une seule fois par visiteur ; revient si tu changes le message.",
+        "showCheckout": "Panier et paiement",
+        "showCheckoutHint": "Rappel près du total, toujours visible."
+      },
+      "endsAt": "Afficher jusqu’au",
+      "endsAtHint": "Le message disparaît partout ce jour-là à minuit. Vide = sans fin.",
+      "expired": "La date de fin est passée : le message n’est plus affiché sur le site."
     },
     "promos": {
       "title": "Codes promo",

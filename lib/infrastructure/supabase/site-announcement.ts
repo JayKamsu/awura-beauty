@@ -13,6 +13,10 @@ function mapRow(row: Record<string, unknown>): SiteAnnouncement {
     messageFr: String(row.message_fr ?? ""),
     messageEn: String(row.message_en ?? ""),
     messageEs: String(row.message_es ?? ""),
+    showBanner: row.show_banner !== false,
+    showEntryCard: row.show_entry_card !== false,
+    showCheckout: row.show_checkout !== false,
+    endsAt: row.ends_at ? String(row.ends_at) : null,
   };
 }
 
@@ -41,6 +45,10 @@ export async function saveSiteAnnouncement(
     message_fr: input.messageFr.trim(),
     message_en: input.messageEn.trim(),
     message_es: input.messageEs.trim(),
+    show_banner: input.showBanner,
+    show_entry_card: input.showEntryCard,
+    show_checkout: input.showCheckout,
+    ends_at: input.endsAt,
     updated_at: new Date().toISOString(),
   });
   if (error) return null;
