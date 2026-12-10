@@ -312,7 +312,8 @@
       "reviews": "Reviews",
       "notifications": "Notifications",
       "messages": "Messages",
-      "site": "Site"
+      "site": "Site",
+      "promos": "Promo codes"
     },
     "navGroups": {
       "daily": "Daily",
@@ -657,6 +658,61 @@
     "productsColumns": {
       "visible": "Live",
       "actions": "Actions"
+    },
+    "announcement": {
+      "title": "Information banner",
+      "subtitle": "Message shown at the very top of the site, above free shipping. Ideal for shipping delays or a closure.",
+      "enabled": "Show on site",
+      "preview": "Preview",
+      "messageFr": "Message (French)",
+      "messageEn": "English",
+      "messageEs": "Spanish",
+      "translationHint": "Empty = French is shown",
+      "save": "Save banner",
+      "saved": "Banner saved. It will appear on the site within a minute.",
+      "messageRequired": "Write the French message to enable the banner."
+    },
+    "promos": {
+      "title": "Promo codes",
+      "subtitle": "Create percentage discount codes for the whole catalog or specific products.",
+      "create": "New code",
+      "empty": "No promo codes yet.",
+      "percentLabel": "−{{percent}}%",
+      "appliesTo": "On:",
+      "allProducts": "All products",
+      "someProducts": "Selected products",
+      "uses": "{{count}} use(s)",
+      "usesOf": "{{used}} / {{max}} uses",
+      "noEnd": "no end",
+      "disable": "Disable",
+      "enable": "Enable",
+      "confirmDelete": "Delete code {{code}}? Past orders keep it.",
+      "code": "Code",
+      "codeHint": "Letters, digits, - or _ (3 to 32 characters).",
+      "percent": "Discount",
+      "productsTitle": "Products",
+      "searchProducts": "Search a product…",
+      "selectedCount": "{{count}} product(s) selected",
+      "startsAt": "Start",
+      "endsAt": "End",
+      "maxUses": "Max uses",
+      "optionalHint": "Optional: leave empty for a code with no end date or cap.",
+      "activeLabel": "Code active",
+      "state": {
+        "live": "Active",
+        "scheduled": "Scheduled",
+        "expired": "Expired",
+        "exhausted": "Used up",
+        "disabled": "Disabled"
+      },
+      "errors": {
+        "invalid_code": "Invalid code: 3 to 32 characters (letters, digits, - or _).",
+        "invalid_percent": "Discount must be between 1 and 100%.",
+        "invalid_max_uses": "Max uses must be at least 1.",
+        "invalid_dates": "Start date must be before end date.",
+        "code_taken": "This code already exists.",
+        "no_products": "Pick at least one product, or “All products”."
+      }
     }
   }
 }

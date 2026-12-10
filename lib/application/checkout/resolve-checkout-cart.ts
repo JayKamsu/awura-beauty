@@ -1,3 +1,7 @@
+import {
+  applyPromoCode,
+  type PromoApplication,
+} from "@/lib/application/checkout/apply-promo-code";
 import { resolveOrderItemsFromCatalog } from "@/lib/application/checkout/resolve-order-items";
 import {
   quoteLoyalty,
@@ -11,22 +15,34 @@ export type CheckoutResolveResult = Awaited<
   ReturnType<typeof resolveOrderItemsFromCatalog>
 > & {
   loyalty: LoyaltyQuote;
+  promo: PromoApplication;
+  /** Montant remisé au total : code promo + parrainage + points. */
+  discountAmount: number;
+  /** Code promo à enregistrer sur la commande, ou null. */
+  promoCode: string | null;
 };
 
-/** Catalogue + devis livraison + fidélité / parrainage. */
+/** Catalogue + devis livraison + code promo + fidélité / parrainage. */
 export async function resolveCheckoutCart(input: {
   lines: CartLineInput[];
   carrier: ShippingCarrier;
   userId?: string | null;
   pointsToRedeem?: number;
+  promoCode?: string | null;
 }): Promise<CheckoutResolveResult> {
   const resolved = await resolveOrderItemsFromCatalog(
     input.lines,
     input.carrier,
   );
+  const promo = resolved.items.length
+    ? await applyPromoCode(input.promoCode, resolved.items)
+    : ({ status: "none" } as const);
+  const promoDiscount = promo.status === "applied" ? promo.discount : 0;
+
+  // Le code promo s'applique d'abord ; parrainage et points portent sur le reste.
   const loyalty = await quoteLoyalty({
     userId: input.userId,
-    productSubtotal: resolved.subtotal,
+    productSubtotal: Math.max(0, resolved.subtotal - promoDiscount),
     shippingFee: resolved.shippingFee,
     pointsToRedeem: input.pointsToRedeem,
   });
@@ -35,6 +51,9 @@ export async function resolveCheckoutCart(input: {
     ...resolved,
     total: loyalty.total,
     loyalty,
+    promo,
+    discountAmount: Math.round((loyalty.discountAmount + promoDiscount) * 100) / 100,
+    promoCode: promo.status === "applied" ? promo.code : null,
   };
 }
 

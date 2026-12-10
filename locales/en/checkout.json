@@ -92,6 +92,21 @@
     "acceptTermsLead": "I accept the",
     "acceptTermsAnd": "and the",
     "acceptTermsRequired": "Please accept the terms to continue.",
-    "withdrawNotice": "You can exercise your right of withdrawal online:"
+    "withdrawNotice": "You can exercise your right of withdrawal online:",
+    "promo": {
+      "label": "Promo code",
+      "apply": "Apply",
+      "remove": "Remove",
+      "applied": "−{{percent}}% applied",
+      "line": "Code {{code}}",
+      "errors": {
+        "unknown": "This code doesn’t exist.",
+        "inactive": "This code is no longer active.",
+        "not_started": "This code isn’t valid yet.",
+        "expired": "This code has expired.",
+        "exhausted": "This code has reached its usage limit.",
+        "no_eligible_items": "This code doesn’t apply to any product in your cart."
+      }
+    }
   }
 }

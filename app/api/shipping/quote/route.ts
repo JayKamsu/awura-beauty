@@ -6,12 +6,13 @@ import { listShippingRates } from "@/lib/infrastructure/supabase/shipping-rates"
 
 const CARRIERS: ShippingCarrier[] = ["laposte", "mondial_relay", "pickup"];
 
-/** Liste des modes activés + devis pour un panier (fidélité si Bearer). */
+/** Liste des modes activés + devis pour un panier (fidélité si Bearer, code promo si fourni). */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const carrierRaw = searchParams.get("carrier") ?? "";
   const itemsRaw = searchParams.get("items") ?? "[]";
   const pointsRaw = searchParams.get("pointsToRedeem") ?? "0";
+  const promoCode = searchParams.get("promoCode");
 
   let items: Array<{ slug?: string; quantity?: number }> = [];
   try {
@@ -38,6 +39,7 @@ export async function GET(request: Request) {
     carrier: carrierRaw as ShippingCarrier,
     userId,
     pointsToRedeem,
+    promoCode,
   });
 
   if (resolved.error && !resolved.items.length) {
@@ -51,5 +53,6 @@ export async function GET(request: Request) {
     shippingFee: resolved.shippingFee,
     total: resolved.total,
     loyalty: resolved.loyalty,
+    promo: resolved.promo,
   });
 }

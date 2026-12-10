@@ -22,6 +22,7 @@ type PayPalCreateBody = {
   shippingCarrier?: string;
   relayPointId?: string | null;
   pointsToRedeem?: number;
+  promoCode?: string | null;
 };
 
 /** Crée la commande Awura (en attente) puis la commande PayPal associée. */
@@ -43,6 +44,7 @@ export async function POST(request: Request) {
     carrier: shipping.shippingCarrier,
     userId,
     pointsToRedeem: body.pointsToRedeem,
+    promoCode: body.promoCode,
   });
   if (resolved.error || !resolved.items.length) {
     return NextResponse.json(
@@ -80,7 +82,8 @@ export async function POST(request: Request) {
     total: resolved.total,
     pointsEarned: resolved.loyalty.pointsToEarn,
     pointsRedeemed: resolved.loyalty.pointsRedeemed,
-    discountAmount: resolved.loyalty.discountAmount,
+    discountAmount: resolved.discountAmount,
+    promoCode: resolved.promoCode,
     referralDiscountApplied: resolved.loyalty.referralEligible,
   });
 

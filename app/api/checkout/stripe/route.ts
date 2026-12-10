@@ -24,6 +24,7 @@ type StripeCheckoutBody = {
   shippingCarrier?: string;
   relayPointId?: string | null;
   pointsToRedeem?: number;
+  promoCode?: string | null;
 };
 
 async function normalizeAddress(
@@ -63,6 +64,7 @@ export async function POST(request: Request) {
     carrier: shipping.shippingCarrier,
     userId,
     pointsToRedeem: body.pointsToRedeem,
+    promoCode: body.promoCode,
   });
   if (resolved.error || !resolved.items.length) {
     return NextResponse.json(
@@ -81,7 +83,8 @@ export async function POST(request: Request) {
   const loyaltyFields = {
     pointsEarned: resolved.loyalty.pointsToEarn,
     pointsRedeemed: resolved.loyalty.pointsRedeemed,
-    discountAmount: resolved.loyalty.discountAmount,
+    discountAmount: resolved.discountAmount,
+    promoCode: resolved.promoCode,
     referralDiscountApplied: resolved.loyalty.referralEligible,
   };
 
@@ -92,7 +95,7 @@ export async function POST(request: Request) {
       unitAmountCents: Math.round(item.unit_price * 100),
       imageUrl: item.image_url.startsWith("http") ? item.image_url : undefined,
     })),
-    resolved.loyalty.discountAmount,
+    resolved.discountAmount,
     resolved.shippingFee,
   );
 

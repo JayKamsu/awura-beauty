@@ -92,6 +92,21 @@
     "acceptTermsLead": "J’accepte les",
     "acceptTermsAnd": "et la",
     "acceptTermsRequired": "Accepte les conditions pour continuer.",
-    "withdrawNotice": "Tu peux exercer ton droit de rétractation en ligne :"
+    "withdrawNotice": "Tu peux exercer ton droit de rétractation en ligne :",
+    "promo": {
+      "label": "Code promo",
+      "apply": "Appliquer",
+      "remove": "Retirer",
+      "applied": "−{{percent}} % appliqué",
+      "line": "Code {{code}}",
+      "errors": {
+        "unknown": "Ce code n’existe pas.",
+        "inactive": "Ce code n’est plus actif.",
+        "not_started": "Ce code n’est pas encore valable.",
+        "expired": "Ce code a expiré.",
+        "exhausted": "Ce code a atteint sa limite d’utilisation.",
+        "no_eligible_items": "Ce code ne s’applique à aucun produit de ton panier."
+      }
+    }
   }
 }

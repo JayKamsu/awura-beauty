@@ -26,6 +26,7 @@ type NavKey =
   | "diagnostic"
   | "products"
   | "reviews"
+  | "promos"
   | "customers"
   | "notifications"
   | "site"
@@ -66,6 +67,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
         tabs: [
           { href: "/admin/produits", key: "products" },
           { href: "/admin/avis", key: "reviews" },
+          { href: "/admin/promos", key: "promos" },
         ],
       },
       {

@@ -47,6 +47,8 @@ export type OrderRow = {
   points_redeemed: number;
   discount_amount: number;
   referral_discount_applied: boolean;
+  /** Code promo utilisé, s'il y en a un. */
+  promo_code?: string | null;
   total: number;
   currency: string;
   items: OrderItem[];

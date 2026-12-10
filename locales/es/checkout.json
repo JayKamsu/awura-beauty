@@ -92,6 +92,21 @@
     "acceptTermsLead": "Acepto las",
     "acceptTermsAnd": "y la",
     "acceptTermsRequired": "Acepta las condiciones para continuar.",
-    "withdrawNotice": "Puedes ejercer tu derecho de desistimiento en línea:"
+    "withdrawNotice": "Puedes ejercer tu derecho de desistimiento en línea:",
+    "promo": {
+      "label": "Código promocional",
+      "apply": "Aplicar",
+      "remove": "Quitar",
+      "applied": "−{{percent}} % aplicado",
+      "line": "Código {{code}}",
+      "errors": {
+        "unknown": "Este código no existe.",
+        "inactive": "Este código ya no está activo.",
+        "not_started": "Este código aún no es válido.",
+        "expired": "Este código ha caducado.",
+        "exhausted": "Este código ha alcanzado su límite de uso.",
+        "no_eligible_items": "Este código no se aplica a ningún producto de tu carrito."
+      }
+    }
   }
 }

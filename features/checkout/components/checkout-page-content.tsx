@@ -59,6 +59,10 @@ type QuoteState = {
   balance?: number;
   maxRedeemablePoints?: number;
   referralEligible?: boolean;
+  promo?:
+    | { status: "none" }
+    | { status: "applied"; code: string; percentOff: number; discount: number }
+    | { status: "rejected"; code: string; reason: string };
 };
 
 /** Page de commande : adresse, transporteur, points de fidélité et paiement (Stripe, PayPal ou manuel). */
@@ -92,6 +96,8 @@ export function CheckoutPageContent() {
   const [quote, setQuote] = useState<QuoteState | null>(null);
   const [quoteLoading, setQuoteLoading] = useState(false);
   const [pointsToRedeem, setPointsToRedeem] = useState(0);
+  const [promoInput, setPromoInput] = useState("");
+  const [promoCode, setPromoCode] = useState("");
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -203,6 +209,7 @@ export function CheckoutPageContent() {
       items: quoteItemsKey,
       pointsToRedeem: String(pointsToRedeem),
     });
+    if (promoCode) params.set("promoCode", promoCode);
 
     void fetch(`/api/shipping/quote?${params.toString()}`, {
       headers: authHeaders(),
@@ -227,6 +234,7 @@ export function CheckoutPageContent() {
             maxRedeemablePoints?: number;
             referralEligible?: boolean;
           };
+          promo?: QuoteState["promo"];
           error?: string;
         };
         if (cancelled) return;
@@ -269,6 +277,7 @@ export function CheckoutPageContent() {
           balance: Number(json.loyalty?.balance ?? 0),
           maxRedeemablePoints: maxPts,
           referralEligible: Boolean(json.loyalty?.referralEligible),
+          promo: json.promo,
         });
       })
       .catch(() => {
@@ -284,7 +293,7 @@ export function CheckoutPageContent() {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- authHeaders via session token
-  }, [shippingCarrier, quoteItemsKey, items.length, subtotal, pointsToRedeem, session?.access_token]);
+  }, [shippingCarrier, quoteItemsKey, items.length, subtotal, pointsToRedeem, promoCode, session?.access_token]);
 
   useEffect(() => {
     if (!paymentConfigLoaded) return;
@@ -318,6 +327,7 @@ export function CheckoutPageContent() {
     relayPointId:
       shippingCarrier === "mondial_relay" ? selectedRelay?.id ?? null : null,
     pointsToRedeem,
+    promoCode: quote?.promo?.status === "applied" ? quote.promo.code : null,
   });
 
   const persistProfileAddress = async () => {
@@ -478,7 +488,64 @@ export function CheckoutPageContent() {
             );
           })}
         </ul>
-        <div className="mt-6 space-y-2 border-t border-border pt-4 text-sm">
+        <div className="mt-6 border-t border-border pt-4">
+          {quote?.promo?.status === "applied" ? (
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-primary/10 px-3 py-2 text-sm">
+              <span className="min-w-0 text-primary">
+                <span className="font-mono font-semibold tracking-wider">{quote.promo.code}</span>{" "}
+                · {t("checkout.promo.applied", { percent: quote.promo.percentOff })}
+              </span>
+              <button
+                type="button"
+                className="shrink-0 text-xs text-accent underline underline-offset-2 hover:text-accent-light"
+                onClick={() => {
+                  setPromoCode("");
+                  setPromoInput("");
+                }}
+              >
+                {t("checkout.promo.remove")}
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-1.5">
+              <label htmlFor="checkout-promo" className="text-sm text-muted">
+                {t("checkout.promo.label")}
+              </label>
+              <div className="flex gap-2">
+                <input
+                  id="checkout-promo"
+                  className={`${fieldClass} min-w-0 flex-1 font-mono uppercase tracking-wider`}
+                  value={promoInput}
+                  autoComplete="off"
+                  maxLength={32}
+                  onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      setPromoCode(promoInput.replace(/\s+/g, ""));
+                    }
+                  }}
+                />
+                <Button
+                  type="button"
+                  variant="primary-outline"
+                  disabled={!promoInput.trim() || quoteLoading}
+                  onClick={() => setPromoCode(promoInput.replace(/\s+/g, ""))}
+                >
+                  {t("checkout.promo.apply")}
+                </Button>
+              </div>
+              {quote?.promo?.status === "rejected" && promoCode ? (
+                <p className="text-xs text-accent" role="alert">
+                  {t(`checkout.promo.errors.${quote.promo.reason}`, {
+                    defaultValue: t("checkout.promo.errors.unknown"),
+                  })}
+                </p>
+              ) : null}
+            </div>
+          )}
+        </div>
+        <div className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
           <div className="flex justify-between gap-3">
             <span className="text-muted">{t("cart.subtotal")}</span>
             <span className="text-primary">
@@ -495,6 +562,16 @@ export function CheckoutPageContent() {
                   : formatPrice(displayShipping, currency, i18n.language)}
             </span>
           </div>
+          {quote?.promo?.status === "applied" ? (
+            <div className="flex justify-between gap-3">
+              <span className="text-muted">
+                {t("checkout.promo.line", { code: quote.promo.code })}
+              </span>
+              <span className="text-primary">
+                −{formatPrice(quote.promo.discount, currency, i18n.language)}
+              </span>
+            </div>
+          ) : null}
           {quote?.referralDiscount ? (
             <div className="flex justify-between gap-3">
               <span className="text-muted">{t("checkout.referralDiscount")}</span>

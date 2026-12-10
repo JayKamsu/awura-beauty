@@ -312,7 +312,8 @@
       "reviews": "Opiniones",
       "notifications": "Notificaciones",
       "messages": "Mensajes",
-      "site": "Sitio"
+      "site": "Sitio",
+      "promos": "Códigos promo"
     },
     "navGroups": {
       "daily": "Diario",
@@ -657,6 +658,61 @@
     "productsColumns": {
       "visible": "En línea",
       "actions": "Acciones"
+    },
+    "announcement": {
+      "title": "Banner informativo",
+      "subtitle": "Mensaje mostrado arriba del todo en el sitio, encima del envío gratis. Ideal para plazos de envío o un cierre.",
+      "enabled": "Mostrar en el sitio",
+      "preview": "Vista previa",
+      "messageFr": "Mensaje (francés)",
+      "messageEn": "Inglés",
+      "messageEs": "Español",
+      "translationHint": "Vacío = se muestra el francés",
+      "save": "Guardar banner",
+      "saved": "Banner guardado. Aparecerá en el sitio en un minuto.",
+      "messageRequired": "Escribe el mensaje en francés para activar el banner."
+    },
+    "promos": {
+      "title": "Códigos promocionales",
+      "subtitle": "Crea códigos de descuento en porcentaje, para todo el catálogo o productos concretos.",
+      "create": "Nuevo código",
+      "empty": "Aún no hay códigos promocionales.",
+      "percentLabel": "−{{percent}} %",
+      "appliesTo": "En:",
+      "allProducts": "Todos los productos",
+      "someProducts": "Productos elegidos",
+      "uses": "{{count}} uso(s)",
+      "usesOf": "{{used}} / {{max}} usos",
+      "noEnd": "sin fin",
+      "disable": "Desactivar",
+      "enable": "Activar",
+      "confirmDelete": "¿Eliminar el código {{code}}? Los pedidos pasados lo conservan.",
+      "code": "Código",
+      "codeHint": "Letras, cifras, - o _ (3 a 32 caracteres).",
+      "percent": "Descuento",
+      "productsTitle": "Productos",
+      "searchProducts": "Buscar un producto…",
+      "selectedCount": "{{count}} producto(s) seleccionado(s)",
+      "startsAt": "Inicio",
+      "endsAt": "Fin",
+      "maxUses": "Usos máx.",
+      "optionalHint": "Opcional: deja vacío para un código sin fecha límite ni tope.",
+      "activeLabel": "Código activo",
+      "state": {
+        "live": "Activo",
+        "scheduled": "Programado",
+        "expired": "Caducado",
+        "exhausted": "Agotado",
+        "disabled": "Desactivado"
+      },
+      "errors": {
+        "invalid_code": "Código no válido: 3 a 32 caracteres (letras, cifras, - o _).",
+        "invalid_percent": "El descuento debe estar entre 1 y 100 %.",
+        "invalid_max_uses": "Los usos máximos deben ser al menos 1.",
+        "invalid_dates": "La fecha de inicio debe ser anterior a la de fin.",
+        "code_taken": "Este código ya existe.",
+        "no_products": "Elige al menos un producto, o «Todos los productos»."
+      }
     }
   }
 }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { AdminAnnouncementEditor } from "@/features/admin/components/admin-announcement-editor";
 import { AdminFeedback } from "@/features/admin/components/admin-feedback";
 import { AdminPageHeader } from "@/features/admin/components/admin-page-header";
 import { useAdminFetch } from "@/features/admin/lib/admin-fetch";
@@ -105,6 +106,8 @@ export function AdminShippingPanel() {
         title={t("admin.shippingTitle")}
         subtitle={t("admin.shippingSubtitle")}
       />
+
+      <AdminAnnouncementEditor />
 
       <p className="text-sm text-muted">{t("admin.shippingHint")}</p>
 

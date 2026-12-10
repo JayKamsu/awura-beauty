@@ -39,6 +39,7 @@ function mapOrder(row: Record<string, unknown>): OrderRow {
     points_redeemed: Number(row.points_redeemed ?? 0),
     discount_amount: Number(row.discount_amount ?? 0),
     referral_discount_applied: Boolean(row.referral_discount_applied),
+    promo_code: row.promo_code ? String(row.promo_code) : null,
     total: Number(row.total ?? 0),
     currency: String(row.currency ?? "EUR"),
     items: (row.items as OrderItem[]) ?? [],
@@ -67,6 +68,8 @@ export type CreateOrderInput = {
   pointsRedeemed?: number;
   discountAmount?: number;
   referralDiscountApplied?: boolean;
+  /** Code promo appliqué (enregistré seulement s'il est renseigné). */
+  promoCode?: string | null;
   /** Préférer userId issu du Bearer côté API (pas de session cookie serveur). */
   userId?: string | null;
 };
@@ -115,6 +118,8 @@ export async function createOrder(
       currency: input.currency,
       items: input.items,
       shipping_address: input.shippingAddress,
+      // Colonne ajoutée par migrate-promo-codes : on ne l'écrit que si un code est utilisé.
+      ...(input.promoCode ? { promo_code: input.promoCode } : {}),
     })
     .select("*")
     .maybeSingle();

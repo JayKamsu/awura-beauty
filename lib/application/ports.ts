@@ -56,6 +56,7 @@ export type OrderPort = {
     pointsRedeemed?: number;
     discountAmount?: number;
     referralDiscountApplied?: boolean;
+    promoCode?: string | null;
     userId?: string | null;
   }) => Promise<{ order: OrderRow | null; error: string | null }>;
   listMyOrders: () => Promise<OrderRow[]>;

@@ -319,7 +319,8 @@
       "reviews": "Avis",
       "notifications": "Notifications",
       "messages": "Messages",
-      "site": "Site"
+      "site": "Site",
+      "promos": "Codes promo"
     },
     "navGroups": {
       "daily": "Quotidien",
@@ -772,6 +773,61 @@
     "productsColumns": {
       "visible": "En ligne",
       "actions": "Actions"
+    },
+    "announcement": {
+      "title": "Bandeau d’information",
+      "subtitle": "Message affiché tout en haut du site, au-dessus de la livraison offerte. Idéal pour les délais d’expédition ou une fermeture.",
+      "enabled": "Afficher sur le site",
+      "preview": "Aperçu",
+      "messageFr": "Message (français)",
+      "messageEn": "Anglais",
+      "messageEs": "Espagnol",
+      "translationHint": "Vide = le français est affiché",
+      "save": "Enregistrer le bandeau",
+      "saved": "Bandeau enregistré. Il apparaît sur le site d’ici une minute.",
+      "messageRequired": "Écris le message en français pour activer le bandeau."
+    },
+    "promos": {
+      "title": "Codes promo",
+      "subtitle": "Crée des codes de réduction en pourcentage, pour tout le catalogue ou des produits précis.",
+      "create": "Nouveau code",
+      "empty": "Aucun code promo pour l’instant.",
+      "percentLabel": "−{{percent}} %",
+      "appliesTo": "Sur :",
+      "allProducts": "Tous les produits",
+      "someProducts": "Produits choisis",
+      "uses": "{{count}} utilisation(s)",
+      "usesOf": "{{used}} / {{max}} utilisations",
+      "noEnd": "sans fin",
+      "disable": "Désactiver",
+      "enable": "Activer",
+      "confirmDelete": "Supprimer le code {{code}} ? Les commandes passées le gardent.",
+      "code": "Code",
+      "codeHint": "Lettres, chiffres, - ou _ (3 à 32 caractères).",
+      "percent": "Réduction",
+      "productsTitle": "Produits concernés",
+      "searchProducts": "Rechercher un produit…",
+      "selectedCount": "{{count}} produit(s) sélectionné(s)",
+      "startsAt": "Début",
+      "endsAt": "Fin",
+      "maxUses": "Utilisations max",
+      "optionalHint": "Facultatif : laisse vide pour un code sans date limite ni plafond.",
+      "activeLabel": "Code actif",
+      "state": {
+        "live": "Actif",
+        "scheduled": "Programmé",
+        "expired": "Expiré",
+        "exhausted": "Épuisé",
+        "disabled": "Désactivé"
+      },
+      "errors": {
+        "invalid_code": "Code invalide : 3 à 32 caractères (lettres, chiffres, - ou _).",
+        "invalid_percent": "La réduction doit être entre 1 et 100 %.",
+        "invalid_max_uses": "Le nombre d’utilisations doit être au moins 1.",
+        "invalid_dates": "La date de début doit précéder la date de fin.",
+        "code_taken": "Ce code existe déjà.",
+        "no_products": "Choisis au moins un produit, ou « Tous les produits »."
+      }
     }
   }
 }
