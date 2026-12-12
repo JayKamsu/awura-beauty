@@ -6,9 +6,12 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import { useAuth } from "@/features/auth/context/auth-provider";
+import { clearPendingCart } from "@/lib/infrastructure/supabase/auth";
 
 /** Article du panier tel que persisté côté client. */
 export type CartItem = {
@@ -54,6 +57,29 @@ export function cartLineKey(
   return item.colorKey ? `${item.productId}:${item.colorKey}` : item.productId;
 }
 
+/** Garde seulement les lignes de panier bien formées (données venues du compte ou du stockage). */
+function sanitizeCartItems(raw: unknown): CartItem[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(
+      (entry): entry is CartItem =>
+        Boolean(entry) &&
+        typeof entry === "object" &&
+        typeof (entry as CartItem).productId === "string" &&
+        typeof (entry as CartItem).slug === "string" &&
+        Number((entry as CartItem).quantity) > 0,
+    )
+    .map((entry) => ({
+      productId: entry.productId,
+      slug: entry.slug,
+      name: String(entry.name ?? ""),
+      unitPrice: Number(entry.unitPrice) || 0,
+      imageUrl: String(entry.imageUrl ?? ""),
+      quantity: Math.min(20, Math.floor(Number(entry.quantity))),
+      colorKey: entry.colorKey ?? null,
+    }));
+}
+
 /** Fournit le panier à l'arbre React et le synchronise avec le localStorage du navigateur. */
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -63,8 +89,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       const raw = window.localStorage.getItem(CART_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as CartItem[];
-        if (Array.isArray(parsed)) setItems(parsed);
+        setItems(sanitizeCartItems(JSON.parse(raw)));
       }
     } catch {
       // ignore corrupted storage
@@ -76,6 +101,28 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!hydrated) return;
     window.localStorage.setItem(CART_KEY, JSON.stringify(items));
   }, [items, hydrated]);
+
+  // Panier mis de côté à l'inscription : on le fusionne à la première connexion,
+  // même si le lien de confirmation a été ouvert dans un autre navigateur.
+  const { user } = useAuth();
+  const restoredFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!hydrated || !user || restoredFor.current === user.id) return;
+    const pending = sanitizeCartItems(user.user_metadata?.pending_cart);
+    if (!pending.length) return;
+    restoredFor.current = user.id;
+    setItems((current) => {
+      const merged = [...current];
+      for (const line of pending) {
+        const key = cartLineKey(line);
+        const index = merged.findIndex((entry) => cartLineKey(entry) === key);
+        if (index === -1) merged.push(line);
+        else merged[index] = { ...merged[index], quantity: Math.max(merged[index].quantity, line.quantity) };
+      }
+      return merged;
+    });
+    void clearPendingCart();
+  }, [hydrated, user]);
 
   const addItem = useCallback(
     (item: Omit<CartItem, "quantity">, quantity = 1, maxQuantity?: number) => {

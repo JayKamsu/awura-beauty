@@ -1,5 +1,6 @@
 "use client";
 
+import { useCart } from "@/features/cart/context/cart-provider";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -28,6 +29,7 @@ export function AuthForm({
 }: AuthFormProps) {
   const { t } = useTranslation();
   const { signIn, signUp, signInWithGoogle, configured } = useAuth();
+  const { items: cartItems } = useCart();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { locked, run } = useActionLock();
@@ -107,7 +109,10 @@ export function AuthForm({
         setError(t("auth.acceptTermsRequired"));
         return;
       }
-      const result = await signUp(email, password);
+      const result = await signUp(email, password, {
+        nextPath: redirectTo,
+        pendingCart: cartItems.slice(0, 30),
+      });
 
       if (result.error) {
         setError(result.error);
@@ -115,7 +120,11 @@ export function AuthForm({
       }
 
       if (result.needsEmailConfirmation) {
-        setInfo(t("auth.signupConfirmEmail"));
+        setInfo(
+          cartItems.length
+            ? `${t("auth.signupConfirmEmail")} ${t("auth.cartKept")}`
+            : t("auth.signupConfirmEmail"),
+        );
         return;
       }
 

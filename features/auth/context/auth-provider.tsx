@@ -35,7 +35,11 @@ type AuthContextValue = {
   loading: boolean;
   configured: boolean;
   signIn: (email: string, password: string) => Promise<string | null>;
-  signUp: (email: string, password: string) => Promise<SignUpResult>;
+  signUp: (
+    email: string,
+    password: string,
+    options?: { nextPath?: string; pendingCart?: unknown[] },
+  ) => Promise<SignUpResult>;
   signInWithGoogle: (redirectTo?: string) => Promise<string | null>;
   logout: () => Promise<void>;
   changePassword: (password: string) => Promise<string | null>;
@@ -88,8 +92,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return null;
   }, []);
 
-  const signUp = useCallback(async (email: string, password: string) => {
-    const result = await signUpWithEmail(email, password);
+  const signUp = useCallback(
+    async (
+      email: string,
+      password: string,
+      options?: { nextPath?: string; pendingCart?: unknown[] },
+    ) => {
+    const result = await signUpWithEmail(email, password, options);
     if (result.error?.message) {
       return {
         error: result.error.message,
@@ -106,7 +115,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       needsEmailConfirmation: Boolean(result.needsEmailConfirmation),
       accessToken: result.session?.access_token ?? null,
     };
-  }, []);
+    },
+    [],
+  );
 
   const signInGoogle = useCallback(async (redirectTo = "/compte") => {
     const result = await signInWithGoogle(redirectTo);

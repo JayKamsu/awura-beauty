@@ -35,10 +35,23 @@ export async function getSession(): Promise<Session | null> {
   return data.session;
 }
 
-/** Inscription email/mot de passe. Si aucune session n'est renvoyée, l'utilisateur doit confirmer son e-mail. */
+/** Chemin interne sûr pour une redirection (refuse les URL externes et `//domaine`). */
+export function safeInternalPath(path: string | null | undefined, fallback = "/compte"): string {
+  if (!path || !path.startsWith("/") || path.startsWith("//") || path.startsWith("/\\")) {
+    return fallback;
+  }
+  return path;
+}
+
+/**
+ * Inscription email/mot de passe. Si aucune session n'est renvoyée, l'utilisateur doit confirmer son e-mail.
+ * `nextPath` est repris par le lien de confirmation ; `pendingCart` est gardé sur le compte
+ * pour retrouver le panier même si le lien s'ouvre dans un autre navigateur.
+ */
 export async function signUpWithEmail(
   email: string,
   password: string,
+  options: { nextPath?: string; pendingCart?: unknown[] } = {},
 ): Promise<AuthResult> {
   const supabase = createSupabaseClient();
   if (!supabase) {
@@ -57,7 +70,10 @@ export async function signUpWithEmail(
     email,
     password,
     options: {
-      emailRedirectTo: absoluteUrl("/auth/callback"),
+      emailRedirectTo: absoluteUrl(
+        `/auth/callback?next=${encodeURIComponent(safeInternalPath(options.nextPath))}`,
+      ),
+      ...(options.pendingCart?.length ? { data: { pending_cart: options.pendingCart } } : {}),
     },
   });
 
@@ -204,4 +220,11 @@ export function onAuthStateChange(
   });
 
   return () => data.subscription.unsubscribe();
+}
+
+/** Efface le panier mis de côté à l'inscription, une fois restauré dans le navigateur. */
+export async function clearPendingCart(): Promise<void> {
+  const supabase = createSupabaseClient();
+  if (!supabase) return;
+  await supabase.auth.updateUser({ data: { pending_cart: null } });
 }

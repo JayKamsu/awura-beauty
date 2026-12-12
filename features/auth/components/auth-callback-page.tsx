@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Button } from "@/components/ui/button";
 import { resolvePostLoginPath } from "@/features/auth/lib/resolve-post-login-path";
-import { exchangeAuthCode } from "@/lib/infrastructure/supabase/auth";
+import { exchangeAuthCode, safeInternalPath } from "@/lib/infrastructure/supabase/auth";
 
 /** Page de retour OAuth/magic link : échange le code Supabase puis redirige vers la destination post-connexion. */
 export function AuthCallbackPage() {
@@ -20,7 +20,7 @@ export function AuthCallbackPage() {
 
     void (async () => {
       const code = searchParams.get("code");
-      const next = searchParams.get("next") || "/compte";
+      const next = safeInternalPath(searchParams.get("next"));
 
       if (!code) {
         // Hash tokens (#access_token=) : Supabase client les lit via detectSessionInUrl
