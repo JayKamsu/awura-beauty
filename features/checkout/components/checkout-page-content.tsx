@@ -192,13 +192,8 @@ export function CheckoutPageContent() {
     [items],
   );
 
-  const quoteItemsKey = useMemo(
-    () =>
-      JSON.stringify(
-        items.map((item) => ({ slug: item.slug, quantity: item.quantity })),
-      ),
-    [items],
-  );
+  // Même lignes que la commande (couleur incluse) : sans couleur, le devis est refusé.
+  const quoteItemsKey = useMemo(() => JSON.stringify(orderItems), [orderItems]);
 
   useEffect(() => {
     if (!items.length) return;
