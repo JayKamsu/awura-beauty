@@ -1,5 +1,7 @@
 "use client";
 
+import { CartStockIssue } from "@/features/cart/components/cart-stock-issue";
+import { useCartAvailability } from "@/features/cart/hooks/use-cart-availability";
 import { AnnouncementNotice } from "@/components/layout/announcement-notice";
 import {
   PayPalButtons,
@@ -72,7 +74,8 @@ export function CheckoutPageContent() {
   const router = useRouter();
   const { user, session, loading: authLoading } = useAuth();
   const { currency } = usePreferences();
-  const { items, subtotal, clearCart, itemCount } = useCart();
+  const { items, subtotal, clearCart, itemCount, setQuantity, removeItem } = useCart();
+  const { issues: stockIssues } = useCartAvailability(items);
   const { locked: pending, run } = useActionLock();
   const paypalCaptureLock = useRef(false);
   const profileLoaded = useRef(false);
@@ -444,6 +447,11 @@ export function CheckoutPageContent() {
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
+    if (stockIssues.size > 0) {
+      setError(t("cart.stock.fixFirst"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     void run(async () => {
       if (paymentMethod === "stripe") {
         await startStripe();
@@ -614,6 +622,33 @@ export function CheckoutPageContent() {
 
       <form onSubmit={onSubmit} className="space-y-8 lg:order-1">
         <h1 className="font-serif text-3xl text-primary sm:text-4xl">{t("checkout.title")}</h1>
+
+        {stockIssues.size > 0 ? (
+          <section className="space-y-3 rounded-2xl border border-accent/40 p-4">
+            <h2 className="font-serif text-xl text-primary">{t("cart.stock.checkoutTitle")}</h2>
+            <ul className="space-y-3">
+              {items.map((item) => {
+                const lineKey = cartLineKey(item);
+                const issue = stockIssues.get(lineKey);
+                if (!issue) return null;
+                return (
+                  <li key={lineKey} className="space-y-1.5">
+                    <p className="text-sm font-medium text-primary">
+                      {item.name}
+                      {item.colorKey ? ` — ${t(`shop.colors.${item.colorKey}`)}` : ""}
+                      {` × ${item.quantity}`}
+                    </p>
+                    <CartStockIssue
+                      issue={issue}
+                      onAdjust={(quantity) => setQuantity(lineKey, quantity)}
+                      onRemove={() => removeItem(lineKey)}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ) : null}
 
         {(quote?.balance ?? 0) > 0 || quote?.referralEligible ? (
           <section className="space-y-3 rounded-2xl border border-border p-4">

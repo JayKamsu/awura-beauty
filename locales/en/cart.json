@@ -8,6 +8,17 @@
     "subtotal": "Subtotal",
     "checkout": "Checkout",
     "checkoutLogin": "Sign in to checkout",
-    "loginRequired": "Sign in to complete your order."
+    "loginRequired": "Sign in to complete your order.",
+    "stock": {
+      "insufficient_one": "Only {{count}} left in stock",
+      "insufficient_other": "Only {{count}} left in stock",
+      "outOfStock": "Sold out in this color",
+      "invalidColor": "This color is no longer offered",
+      "unavailable": "This product is no longer available",
+      "adjust_one": "Change to {{count}}",
+      "adjust_other": "Change to {{count}}",
+      "fixFirst": "Fix the flagged items to continue.",
+      "checkoutTitle": "Some items are no longer available in the quantity you chose"
+    }
   }
 }

@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button";
 import { ProductColorSwatch } from "@/components/ui/product-card";
 import { usePreferences } from "@/components/providers/preferences-provider";
 import { useAuth } from "@/features/auth/context/auth-provider";
+import { CartStockIssue } from "@/features/cart/components/cart-stock-issue";
 import { cartLineKey, useCart } from "@/features/cart/context/cart-provider";
+import { useCartAvailability } from "@/features/cart/hooks/use-cart-availability";
 import { formatPrice } from "@/lib/format/price";
 import { parseProductColorKey } from "@/lib/domain/product-color";
 
@@ -18,6 +20,7 @@ export function CartPageContent() {
   const { currency } = usePreferences();
   const { user, loading: authLoading } = useAuth();
   const { items, subtotal, setQuantity, removeItem, itemCount } = useCart();
+  const { issues } = useCartAvailability(items);
 
   const checkoutHref = user
     ? "/commande"
@@ -42,6 +45,9 @@ export function CartPageContent() {
       <div className="space-y-4">
         {items.map((item) => {
           const lineKey = cartLineKey(item);
+          const issue = issues.get(lineKey);
+          const maxQuantity =
+            issue && issue.status === "insufficient" ? issue.available : undefined;
           const colorKey = parseProductColorKey(item.colorKey);
           const label = colorKey
             ? `${item.name} — ${t(`shop.colors.${colorKey}`)}`
@@ -86,6 +92,7 @@ export function CartPageContent() {
                   <input
                     type="number"
                     min={1}
+                    max={maxQuantity}
                     value={item.quantity}
                     onChange={(e) =>
                       setQuantity(lineKey, Number(e.target.value) || 1)
@@ -101,6 +108,13 @@ export function CartPageContent() {
                   {t("cart.remove")}
                 </button>
               </div>
+              {issue ? (
+                <CartStockIssue
+                  issue={issue}
+                  onAdjust={(quantity) => setQuantity(lineKey, quantity)}
+                  onRemove={() => removeItem(lineKey)}
+                />
+              ) : null}
             </div>
             <p className="font-medium text-primary sm:text-right">
               {formatPrice(item.unitPrice * item.quantity, currency, i18n.language)}
@@ -122,9 +136,18 @@ export function CartPageContent() {
             <p className="mt-2 text-sm text-muted">{t("cart.loginRequired")}</p>
           ) : null}
         </div>
-        <Button href={checkoutHref} size="lg">
-          {user ? t("cart.checkout") : t("cart.checkoutLogin")}
-        </Button>
+        {issues.size > 0 ? (
+          <div className="flex flex-col items-start gap-2 sm:items-end">
+            <Button type="button" size="lg" disabled>
+              {user ? t("cart.checkout") : t("cart.checkoutLogin")}
+            </Button>
+            <p className="text-sm text-accent">{t("cart.stock.fixFirst")}</p>
+          </div>
+        ) : (
+          <Button href={checkoutHref} size="lg">
+            {user ? t("cart.checkout") : t("cart.checkoutLogin")}
+          </Button>
+        )}
       </div>
     </main>
   );

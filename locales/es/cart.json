@@ -8,6 +8,17 @@
     "subtotal": "Subtotal",
     "checkout": "Finalizar compra",
     "checkoutLogin": "Inicia sesión para pedir",
-    "loginRequired": "Inicia sesión para completar tu pedido."
+    "loginRequired": "Inicia sesión para completar tu pedido.",
+    "stock": {
+      "insufficient_one": "Solo queda {{count}} en stock",
+      "insufficient_other": "Solo quedan {{count}} en stock",
+      "outOfStock": "Agotado en este color",
+      "invalidColor": "Este color ya no está disponible",
+      "unavailable": "Este producto ya no está disponible",
+      "adjust_one": "Cambiar a {{count}}",
+      "adjust_other": "Cambiar a {{count}}",
+      "fixFirst": "Corrige los artículos señalados para continuar.",
+      "checkoutTitle": "Algunos artículos ya no están disponibles en la cantidad elegida"
+    }
   }
 }

@@ -26,7 +26,12 @@ type CartContextValue = {
   items: CartItem[];
   itemCount: number;
   subtotal: number;
-  addItem: (item: Omit<CartItem, "quantity">, quantity?: number) => void;
+  /** Ajoute au panier ; `maxQuantity` plafonne le total de la ligne (stock connu). */
+  addItem: (
+    item: Omit<CartItem, "quantity">,
+    quantity?: number,
+    maxQuantity?: number,
+  ) => void;
   removeItem: (lineKey: string) => void;
   setQuantity: (lineKey: string, quantity: number) => void;
   clearCart: () => void;
@@ -73,17 +78,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items, hydrated]);
 
   const addItem = useCallback(
-    (item: Omit<CartItem, "quantity">, quantity = 1) => {
+    (item: Omit<CartItem, "quantity">, quantity = 1, maxQuantity?: number) => {
+      const cap = (value: number) =>
+        maxQuantity !== undefined ? Math.min(value, Math.max(0, maxQuantity)) : value;
       setItems((current) => {
         const key = cartLineKey(item);
         const existing = current.find((entry) => cartLineKey(entry) === key);
         if (existing) {
           return current.map((entry) =>
             cartLineKey(entry) === key
-              ? { ...entry, quantity: entry.quantity + quantity }
+              ? { ...entry, quantity: Math.max(1, cap(entry.quantity + quantity)) }
               : entry,
           );
         }
+        if (cap(quantity) <= 0) return current;
         queueMicrotask(() => {
           window.dispatchEvent(
             new CustomEvent<CartAddedDetail>(CART_ADDED_EVENT, {
@@ -91,7 +99,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             }),
           );
         });
-        return [...current, { ...item, quantity }];
+        return [...current, { ...item, quantity: cap(quantity) }];
       });
     },
     [],

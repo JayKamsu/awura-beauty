@@ -176,6 +176,7 @@ export function ProductPurchasePanel({
         colorKey: selectedColor,
       },
       quantity,
+      available,
     );
     setAdded(true);
     window.setTimeout(() => setAdded(false), 2800);
