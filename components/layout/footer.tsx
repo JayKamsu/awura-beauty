@@ -51,7 +51,7 @@ export function Footer() {
           <BrandLogo tone="on-dark" className="h-14 w-auto sm:h-20" sizes="200px" />
         </Link>
       </div>
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4 md:px-6">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-8 px-4 py-10 sm:gap-x-8 lg:grid-cols-4 md:px-6">
         {FOOTER_BLOCKS.map((block) => (
           <div key={block.key} className="space-y-3">
             <div className="inline-flex size-11 items-center justify-center rounded-2xl bg-on-brand/10 text-accent">
@@ -65,7 +65,7 @@ export function Footer() {
                 {block.icon}
               </svg>
             </div>
-            <h2 className="font-serif text-xl tracking-wide text-on-brand">
+            <h2 className="font-serif text-lg tracking-wide text-on-brand sm:text-xl">
               {t(`footer.${block.key}.title`)}
             </h2>
             <p className="text-sm leading-relaxed text-on-brand/85">
@@ -75,7 +75,7 @@ export function Footer() {
               <div className="space-y-1 text-sm">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="block font-medium text-on-brand underline decoration-accent decoration-2 underline-offset-4 transition hover:text-accent"
+                  className="block break-all font-medium text-on-brand underline decoration-accent decoration-2 underline-offset-4 transition hover:text-accent"
                 >
                   {CONTACT_EMAIL}
                 </a>

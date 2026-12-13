@@ -56,20 +56,20 @@ export function PayPalMark({ className, title = "PayPal" }: MarkProps) {
   );
 }
 
-/** Logo Colissimo / La Poste. */
+/** Logo officiel Colissimo. */
 export function ColissimoMark({ className, title = "Colissimo" }: MarkProps) {
   return (
     <BrandImg
       src="/images/shipping/colissimo.svg"
       title={title}
       className={className ?? "h-8 w-auto object-contain object-left"}
-      width={200}
+      width={188}
       height={48}
     />
   );
 }
 
-/** Logo Mondial Relay. */
+/** Logo officiel Mondial Relay by InPost. */
 export function MondialRelayMark({
   className,
   title = "Mondial Relay",
@@ -79,26 +79,32 @@ export function MondialRelayMark({
       src="/images/shipping/mondial-relay.svg"
       title={title}
       className={className ?? "h-8 w-auto object-contain object-left"}
-      width={220}
+      width={108}
       height={48}
     />
   );
 }
 
-/** Icône retrait sur place (générique Awura). */
-export function PickupMark({ className, title = "Retrait" }: MarkProps) {
+/** Icône remise en main propre : un colis posé sur une main. */
+export function PickupMark({ className, title = "Remise en main propre" }: MarkProps) {
   return (
     <svg
-      viewBox="0 0 48 24"
-      className={className ?? "h-7 w-auto"}
+      viewBox="0 0 24 24"
+      className={className ?? "h-8 w-auto"}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       role="img"
       aria-label={title}
     >
       <title>{title}</title>
-      <path
-        fill="currentColor"
-        d="M12 4 2 11v11h8V16h12v6h8V11L12 4zm0 3.2 8 5.6V18h-2v-6H6v6H4v-5.2L12 7.2z"
-      />
+      <path d="M13 2.5h7v6h-7z" />
+      <path d="M16.5 2.5v2" />
+      <path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" />
+      <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" />
+      <path d="m2 15 6 6" />
     </svg>
   );
 }

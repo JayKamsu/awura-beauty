@@ -725,7 +725,7 @@ export function CheckoutPageContent() {
                       : "border-border hover:border-accent"
                   }`}
                 >
-                  <Mark className="mb-3 h-8 w-auto max-w-[9rem] object-contain object-left" />
+                  <Mark className="mb-3 h-8 w-auto max-w-[9rem] object-contain object-left text-primary" />
                   <span className="block font-medium text-primary">
                     {t(`checkout.carriers.${carrier}.label`)}
                   </span>
